@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GovtJobsHub – India's Trusted Government Jobs &amp; Results Portal</title>
+<meta name="description" content="GovtJobsHub – Latest Government Jobs, Results, Admit Cards, Answer Keys, Syllabus and more for India's top exams including UPSC, SSC, Railway, Banking, Defence." />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f172a;
+    --ink2: #475569;
+    --ink3: #94a3b8;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --surface3: #f1f5f9;
+    --accent: #1e40af;
+    --accent-hover: #1d3a9e;
+    --accent2: #dbeafe;
+    --accent3: #bfdbfe;
+    --green-bg: #f0fdf4;
+    --green-txt: #166534;
+    --green-bd: #bbf7d0;
+    --amber-bg: #fffbeb;
+    --amber-txt: #92400e;
+    --amber-bd: #fde68a;
+    --red-bg: #fef2f2;
+    --red-txt: #991b1b;
+    --red-bd: #fecaca;
+    --bd: #e2e8f0;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  body { font-family: var(--font); background: var(--surface2); color: var(--ink); font-size: 14px; line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: var(--font); cursor: pointer; }
+
+  /* ── Top bar ── */
+  .topbar { background: var(--accent); padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .topbar-links a { font-size: 11px; color: #bfdbfe; }
+  .topbar-links a:hover { color: #fff; }
+  .topbar-date { font-size: 11px; color: #93c5fd; }
+
+  /* ── Header ── */
+  .header { background: var(--surface); border-bottom: 1px solid var(--bd); padding: 14px 20px; }
+  .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 46px; height: 46px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-name { font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.5px; }
+  .brand-tagline { font-size: 11px; color: var(--ink3); margin-top: 1px; }
+  .search-wrap { flex: 1; min-width: 220px; max-width: 500px; margin-left: auto; }
+  .search-inner { display: flex; border: 1px solid var(--bd); border-radius: var(--radius); overflow: hidden; }
+  .search-inner input { flex: 1; border: none; outline: none; padding: 9px 14px; font-size: 14px; color: var(--ink); background: none; font-family: var(--font); }
+  .search-inner input::placeholder { color: var(--ink3); }
+  .search-btn { background: var(--accent); border: none; padding: 0 18px; display: flex; align-items: center; justify-content: center; }
+  .search-btn:hover { background: var(--accent-hover); }
+  .header-cta { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn { font-size: 13px; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--bd); background: none; color: var(--ink); }
+  .btn:hover { background: var(--surface2); }
+  .btn-blue { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-blue:hover { background: var(--accent-hover); }
+
+  /* ── Main nav ── */
+  .mainnav { background: var(--surface); border-bottom: 1px solid var(--bd); }
+  .mainnav-inner { max-width: 1200px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .mainnav-inner::-webkit-scrollbar { display: none; }
+  .mnitem { font-size: 13px; padding: 12px 18px; color: var(--ink2); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: color .15s; user-select: none; }
+  .mnitem.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .mnitem:hover:not(.active) { color: var(--ink); background: var(--surface2); }
+
+  /* ── Alert ticker ── */
+  .alert-bar { background: var(--accent2); border-bottom: 1px solid var(--accent3); padding: 8px 20px; display: flex; align-items: center; gap: 12px; overflow: hidden; }
+  .alert-pill { background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .ticker-wrap { overflow: hidden; flex: 1; }
+  .ticker-inner { display: flex; gap: 40px; font-size: 13px; color: #1e40af; white-space: nowrap; animation: ticker 32s linear infinite; }
+  .ticker-inner span::before { content: "◆"; margin-right: 10px; font-size: 9px; opacity: .6; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── Stats strip ── */
+  .stats-strip { background: var(--surface); border-bottom: 1px solid var(--bd); }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); border-left: 1px solid var(--bd); }
+  .stat-cell { padding: 14px 16px; border-right: 1px solid var(--bd); text-align: center; }
+  .stat-n { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .stat-l { font-size: 11px; color: var(--ink3); margin-top: 2px; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ── Category pills ── */
+  .cats-strip { background: var(--surface); border-bottom: 1px solid var(--bd); padding: 10px 20px; }
+  .cats-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .cats-inner::-webkit-scrollbar { display: none; }
+  .catpill { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--bd); background: none; color: var(--ink2); cursor: pointer; white-space: nowrap; font-family: var(--font); transition: all .15s; }
+  .catpill.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .catpill:hover:not(.on) { background: var(--surface2); color: var(--ink); }
+
+  /* ── Main layout ── */
+  .layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 292px; gap: 16px; padding: 16px 20px; }
+
+  /* ── Panels ── */
+  .panel { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 16px; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--bd); background: var(--surface2); }
+  .panel-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .ph-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .ph-dot.g { background: #16a34a; }
+  .ph-dot.a { background: #d97706; }
+  .ph-dot.r { background: #dc2626; }
+  .viewall { font-size: 12px; color: var(--accent); padding: 4px 12px; border: 1px solid var(--accent3); border-radius: 20px; transition: background .15s; }
+  .viewall:hover { background: var(--accent2); }
+
+  /* ── Job entries ── */
+  .entry { display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: start; padding: 12px 16px; border-bottom: 1px solid var(--bd); cursor: pointer; transition: background .1s; }
+  .entry:last-child { border-bottom: none; }
+  .entry:hover { background: var(--surface2); }
+  .edate { text-align: center; }
+  .eday { font-size: 21px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .emon { font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: .5px; }
+  .etitle { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; line-height: 1.45; }
+  .emeta { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 400; }
+  .b-blue { background: var(--accent2); color: #1e3a8a; border: 1px solid var(--accent3); }
+  .b-green { background: var(--green-bg); color: var(--green-txt); border: 1px solid var(--green-bd); }
+  .b-amber { background: var(--amber-bg); color: var(--amber-txt); border: 1px solid var(--amber-bd); }
+  .b-red { background: var(--red-bg); color: var(--red-txt); border: 1px solid var(--red-bd); }
+  .b-gray { background: var(--surface3); color: var(--ink2); border: 1px solid var(--bd); }
+  .newlabel { font-size: 10px; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 3px; white-space: nowrap; font-weight: 600; align-self: flex-start; margin-top: 2px; }
+
+  /* ── Sidebar ── */
+  .side-head { padding: 13px 14px; border-bottom: 1px solid var(--bd); font-size: 13px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; background: var(--surface2); }
+  .side-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--bd); font-size: 13px; color: var(--ink); cursor: pointer; transition: background .1s; }
+  .side-item:last-child { border-bottom: none; }
+  .side-item:hover { background: var(--surface2); }
+  .side-count { font-size: 11px; background: var(--surface3); color: var(--ink3); padding: 2px 8px; border-radius: 12px; }
+  .exam-row { padding: 10px 14px; border-bottom: 1px solid var(--bd); cursor: pointer; transition: background .1s; }
+  .exam-row:last-child { border-bottom: none; }
+  .exam-row:hover { background: var(--surface2); }
+  .exam-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .exam-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .deadline-item { padding: 10px 14px; border-bottom: 1px solid var(--bd); cursor: pointer; transition: background .1s; }
+  .deadline-item:last-child { border-bottom: none; }
+  .deadline-item:hover { background: var(--surface2); }
+  .dl-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .dl-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .quicklinks { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--bd); }
+  .ql-item { background: var(--surface); padding: 11px 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: var(--ink2); transition: background .1s; }
+  .ql-item:hover { background: var(--surface2); color: var(--ink); }
+  .ql-icon { width: 28px; height: 28px; border-radius: 6px; background: var(--accent2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* ── Alert signup box ── */
+  .alert-box { padding: 16px 14px; }
+  .alert-box p { font-size: 12px; color: var(--ink2); margin-bottom: 10px; line-height: 1.5; }
+  .alert-input { width: 100%; border: 1px solid var(--bd); border-radius: var(--radius); padding: 8px 12px; font-size: 13px; color: var(--ink); font-family: var(--font); margin-bottom: 8px; outline: none; }
+  .alert-input:focus { border-color: var(--accent); }
+  .alert-submit { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: var(--radius); padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font); }
+  .alert-submit:hover { background: var(--accent-hover); }
+
+  /* ── Footer ── */
+  .footer { background: var(--surface); border-top: 1px solid var(--bd); padding: 16px 20px; margin-top: 4px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 16px; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .footer-col a { display: block; font-size: 12px; color: var(--ink3); margin-bottom: 6px; }
+  .footer-col a:hover { color: var(--ink2); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--bd); padding-top: 12px; flex-wrap: wrap; gap: 8px; }
+  .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .footer-links a { font-size: 12px; color: var(--ink3); }
+  .footer-links a:hover { color: var(--ink2); }
+  .footer-copy { font-size: 12px; color: var(--ink3); }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .stats-inner { grid-template-columns: repeat(3, 1fr); }
+    .stat-cell:nth-child(4), .stat-cell:nth-child(5) { display: none; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .header-cta { display: none; }
+    .topbar-date { display: none; }
+    .brand-name { font-size: 18px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-cell:nth-child(3) { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="topbar-links">
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Us</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Disclaimer</a>
+    <a href="#">Sitemap</a>
+  </div>
+  <div class="topbar-date" id="topdate"></div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <div class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <rect x="3" y="7" width="20" height="15" rx="2.5" fill="white" fill-opacity=".2"/>
+          <rect x="3" y="7" width="20" height="15" rx="2.5" stroke="white" stroke-width="1.6"/>
+          <path d="M3 11.5h20" stroke="white" stroke-width="1.6"/>
+          <path d="M9 7V5M17 7V5" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="9" cy="17" r="1.8" fill="white"/>
+          <path d="M13 16.5h6M13 18.5h4" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">GovtJobsHub</div>
+        <div class="brand-tagline">India's Trusted Government Jobs &amp; Results Portal</div>
+      </div>
+    </a>
+    <div class="search-wrap">
+      <div class="search-inner">
+        <input type="text" placeholder="Search jobs, results, admit cards, syllabus…" id="searchInput" />
+        <button class="search-btn" onclick="doSearch()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="white" stroke-width="1.5"/><path d="M11 11l3 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="header-cta">
+      <button class="btn" onclick="alert('Free job alert feature coming soon!')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="display:inline;vertical-align:-2px;margin-right:5px"><path d="M6.5 1v7M4 5.5l2.5 2.5 2.5-2.5M2 10v1a1 1 0 001 1h7a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free Alert
+      </button>
+      <button class="btn btn-blue" onclick="alert('Bookmark feature coming soon!')">Bookmark Jobs</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Navigation -->
+<nav class="mainnav">
+  <div class="mainnav-inner" id="mainnav">
+    <div class="mnitem active" data-tab="jobs">Latest Jobs</div>
+    <div class="mnitem" data-tab="results">Results</div>
+    <div class="mnitem" data-tab="admit">Admit Cards</div>
+    <div class="mnitem" data-tab="answer">Answer Keys</div>
+    <div class="mnitem" data-tab="syllabus">Syllabus</div>
+    <div class="mnitem" data-tab="certificates">Certificates</div>
+    <div class="mnitem" data-tab="age">Age Calculator</div>
+    <div class="mnitem" data-tab="salary">Salary Calculator</div>
+  </div>
+</nav>
+
+<!-- Live Ticker -->
+<div class="alert-bar">
+  <span class="alert-pill">Live Updates</span>
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span>UPSC Civil Services 2025 Notification Released – 1056 Vacancies</span>
+      <span>SSC CGL Tier-II Final Result Out – Download Scorecard Now</span>
+      <span>RRB NTPC Admit Card Available – Check Exam Date &amp; Centre</span>
+      <span>IBPS PO Prelims Result Declared – Cut-off &amp; Scorecard Released</span>
+      <span>Bihar Police Constable 21391 Vacancies – Apply Before 5 April</span>
+      <span>DRDO CEPTAM-10 Recruitment – Last Date 24 March 2025</span>
+      <span>UPSC Civil Services 2025 Notification Released – 1056 Vacancies</span>
+      <span>SSC CGL Tier-II Final Result Out – Download Scorecard Now</span>
+      <span>RRB NTPC Admit Card Available – Check Exam Date &amp; Centre</span>
+      <span>IBPS PO Prelims Result Declared – Cut-off &amp; Scorecard Released</span>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Strip -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-cell"><div class="stat-n">2,840</div><div class="stat-l">Active Jobs</div></div>
+    <div class="stat-cell"><div class="stat-n">148</div><div class="stat-l">Posted Today</div></div>
+    <div class="stat-cell"><div class="stat-n">312</div><div class="stat-l">Results Out</div></div>
+    <div class="stat-cell"><div class="stat-n">96</div><div class="stat-l">Admit Cards</div></div>
+    <div class="stat-cell"><div class="stat-n">1.2M+</div><div class="stat-l">Monthly Visitors</div></div>
+  </div>
+</div>
+
+<!-- Category Filters -->
+<div class="cats-strip">
+  <div class="cats-inner" id="catpills">
+    <button class="catpill on">All Categories</button>
+    <button class="catpill">Central Govt</button>
+    <button class="catpill">State Govt</button>
+    <button class="catpill">Railway</button>
+    <button class="catpill">Banking</button>
+    <button class="catpill">Defence / Army</button>
+    <button class="catpill">Police</button>
+    <button class="catpill">Teaching / Education</button>
+    <button class="catpill">PSU</button>
+    <button class="catpill">Medical / Health</button>
+    <button class="catpill">Engineering</button>
+  </div>
+</div>
+
+<!-- Main Layout -->
+<div class="layout">
+
+  <!-- Content Column -->
+  <div class="content">
+
+    <!-- Latest Jobs -->
+    <div class="panel" id="sec-jobs">
+      <div class="panel-head">
+        <div class="panel-title"><span class="ph-dot"></span>Latest Government Jobs 2025</div>
+        <a class="viewall" href="#">View all jobs →</a>
+      </div>
+
+      <div class="entry" onclick="alert('UPSC Civil Services 2025 – Full details page')">
+        <div class="edate"><div class="eday">19</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">UPSC Civil Services (IAS / IPS / IFS) Examination 2025 – 1056 Vacancies</div>
+          <div class="emeta">
+            <span class="badge b-blue">Central Govt</span>
+            <span class="badge b-green">1056 Posts</span>
+            <span class="badge b-amber">Graduate</span>
+            <span class="badge b-gray">Last Date: 18 Apr 2025</span>
+          </div>
+        </div>
+        <span class="newlabel">New</span>
+      </div>
+
+      <div class="entry" onclick="alert('SSC MTS 2025 – Full details page')">
+        <div class="edate"><div class="eday">18</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">SSC Multi Tasking Staff (MTS) &amp; Havaldar Recruitment 2025 – 9583 Posts</div>
+          <div class="emeta">
+            <span class="badge b-blue">Central Govt</span>
+            <span class="badge b-green">9583 Posts</span>
+            <span class="badge b-amber">10th Pass</span>
+            <span class="badge b-gray">Last Date: 25 Apr 2025</span>
+          </div>
+        </div>
+        <span class="newlabel">New</span>
+      </div>
+
+      <div class="entry" onclick="alert('RRB Group D 2025 – Full details page')">
+        <div class="edate"><div class="eday">17</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">RRB Group D Level-1 Railway Recruitment 2025 – 32,438 Vacancies</div>
+          <div class="emeta">
+            <span class="badge b-blue">Railway</span>
+            <span class="badge b-green">32438 Posts</span>
+            <span class="badge b-gray">All India</span>
+            <span class="badge b-gray">Last Date: 20 Apr 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('IBPS PO 2025 – Full details page')">
+        <div class="edate"><div class="eday">17</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">IBPS Probationary Officer (PO) Recruitment 2025 – 4455 Posts</div>
+          <div class="emeta">
+            <span class="badge b-blue">Banking</span>
+            <span class="badge b-green">4455 Posts</span>
+            <span class="badge b-amber">Graduate</span>
+            <span class="badge b-gray">Last Date: 01 May 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('Bihar Police 2025 – Full details page')">
+        <div class="edate"><div class="eday">16</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">Bihar Police Constable Recruitment 2025 – 21,391 Vacancies</div>
+          <div class="emeta">
+            <span class="badge b-blue">State Govt</span>
+            <span class="badge b-green">21391 Posts</span>
+            <span class="badge b-gray">Bihar</span>
+            <span class="badge b-gray">Last Date: 05 Apr 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('DRDO CEPTAM-10 – Full details page')">
+        <div class="edate"><div class="eday">15</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">DRDO CEPTAM-10 Technician &amp; Admin Assistant 2025 – 1274 Posts</div>
+          <div class="emeta">
+            <span class="badge b-blue">Defence</span>
+            <span class="badge b-green">1274 Posts</span>
+            <span class="badge b-amber">ITI / Diploma</span>
+            <span class="badge b-red">Closing: 24 Mar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('NVS Teacher 2025 – Full details page')">
+        <div class="edate"><div class="eday">14</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">NVS TGT / PGT / PRT Teacher Recruitment 2025 – 2702 Vacancies</div>
+          <div class="emeta">
+            <span class="badge b-blue">Teaching</span>
+            <span class="badge b-green">2702 Posts</span>
+            <span class="badge b-amber">B.Ed Required</span>
+            <span class="badge b-gray">Last Date: 10 Apr 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('ONGC 2025 – Full details page')">
+        <div class="edate"><div class="eday">13</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">ONGC Graduate Trainee Engineering &amp; Geo-Science 2025 – 640 Posts</div>
+          <div class="emeta">
+            <span class="badge b-blue">PSU</span>
+            <span class="badge b-green">640 Posts</span>
+            <span class="badge b-amber">B.Tech / M.Sc</span>
+            <span class="badge b-red">Closing Soon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('EPFO 2025 – Full details page')">
+        <div class="edate"><div class="eday">12</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">EPFO Social Security Assistant (SSA) Recruitment 2025 – 1010 Posts</div>
+          <div class="emeta">
+            <span class="badge b-blue">Central Govt</span>
+            <span class="badge b-green">1010 Posts</span>
+            <span class="badge b-amber">Graduate</span>
+            <span class="badge b-gray">Last Date: 27 Mar 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('Indian Army 2025 – Full details page')">
+        <div class="edate"><div class="eday">11</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">Indian Army Agniveer Recruitment 2025 – Open Rally Notification</div>
+          <div class="emeta">
+            <span class="badge b-blue">Defence</span>
+            <span class="badge b-green">Various Posts</span>
+            <span class="badge b-amber">10th / 12th Pass</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Results -->
+    <div class="panel" id="sec-results">
+      <div class="panel-head">
+        <div class="panel-title"><span class="ph-dot g"></span>Latest Results 2025</div>
+        <a class="viewall" href="#">View all results →</a>
+      </div>
+
+      <div class="entry" onclick="alert('SSC CGL Result – Download page')">
+        <div class="edate"><div class="eday">19</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">SSC CGL Tier-II 2024 Final Result – Merit List &amp; Scorecard Released</div>
+          <div class="emeta"><span class="badge b-blue">Central Govt</span><span class="badge b-green">Result Out</span><span class="badge b-gray">Download PDF</span></div>
+        </div>
+        <span class="newlabel">New</span>
+      </div>
+
+      <div class="entry" onclick="alert('IBPS PO Result – Download page')">
+        <div class="edate"><div class="eday">18</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">IBPS PO Prelims 2024 Result – Cut-off Marks &amp; Scorecard Published</div>
+          <div class="emeta"><span class="badge b-blue">Banking</span><span class="badge b-green">Result Out</span></div>
+        </div>
+        <span class="newlabel">New</span>
+      </div>
+
+      <div class="entry" onclick="alert('UP Police SI Result – Download page')">
+        <div class="edate"><div class="eday">16</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">UP Police Sub Inspector (SI) Recruitment Result 2024 – Selected Candidates</div>
+          <div class="emeta"><span class="badge b-blue">State Govt</span><span class="badge b-green">Result Out</span><span class="badge b-gray">Uttar Pradesh</span></div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('RRB JE Result – Download page')">
+        <div class="edate"><div class="eday">14</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">RRB JE Stage-2 Computer Based Test Result 2024 – Merit List</div>
+          <div class="emeta"><span class="badge b-blue">Railway</span><span class="badge b-green">Result Out</span></div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('NDA Result – Download page')">
+        <div class="edate"><div class="eday">12</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">UPSC NDA &amp; NA (I) 2024 Written Exam Result – Qualified Candidates</div>
+          <div class="emeta"><span class="badge b-blue">Defence</span><span class="badge b-green">Result Out</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admit Cards -->
+    <div class="panel" id="sec-admit">
+      <div class="panel-head">
+        <div class="panel-title"><span class="ph-dot a"></span>Admit Cards Available</div>
+        <a class="viewall" href="#">View all admit cards →</a>
+      </div>
+
+      <div class="entry" onclick="alert('RRB NTPC Admit Card – Download page')">
+        <div class="edate"><div class="eday">19</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">RRB NTPC Phase-7 CBT-1 Admit Card 2025 – Exam on 10 April</div>
+          <div class="emeta"><span class="badge b-blue">Railway</span><span class="badge b-amber">Hall Ticket Out</span><span class="badge b-gray">Exam: 10 Apr</span></div>
+        </div>
+        <span class="newlabel">New</span>
+      </div>
+
+      <div class="entry" onclick="alert('SSC CHSL Admit Card – Download page')">
+        <div class="edate"><div class="eday">17</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">SSC CHSL Tier-I Admit Card 2025 – Region Wise Download Link Active</div>
+          <div class="emeta"><span class="badge b-blue">Central Govt</span><span class="badge b-amber">Hall Ticket Out</span></div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('UPSC CAPF Admit Card – Download page')">
+        <div class="edate"><div class="eday">15</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">UPSC CAPF Assistant Commandant Admit Card 2025 – Exam 22 Apr</div>
+          <div class="emeta"><span class="badge b-blue">Defence</span><span class="badge b-amber">Hall Ticket Out</span><span class="badge b-gray">Exam: 22 Apr</span></div>
+        </div>
+      </div>
+
+      <div class="entry" onclick="alert('IBPS Clerk Admit Card – Download page')">
+        <div class="edate"><div class="eday">13</div><div class="emon">Mar</div></div>
+        <div>
+          <div class="etitle">IBPS Clerk Prelims Admit Card 2025 – Download Call Letter</div>
+          <div class="emeta"><span class="badge b-blue">Banking</span><span class="badge b-amber">Hall Ticket Out</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <!-- Free Alert Signup -->
+    <div class="panel">
+      <div class="side-head">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5a5 5 0 010 10M7 1.5a5 5 0 000 10M7 1.5v10M2 7h10" stroke="#1e40af" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Get Free Job Alerts
+      </div>
+      <div class="alert-box">
+        <p>Enter your email to receive instant notifications for new jobs, results, and admit cards.</p>
+        <input class="alert-input" type="email" placeholder="your@email.com" />
+        <button class="alert-submit" onclick="alert('You have subscribed for free alerts!')">Subscribe Now</button>
+      </div>
+    </div>
+
+    <!-- Upcoming Exams -->
+    <div class="panel">
+      <div class="side-head">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#475569" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Upcoming Exam Dates
+      </div>
+      <div class="exam-row">
+        <div class="exam-name">UPSC Prelims 2025</div>
+        <div class="exam-meta"><span class="badge b-gray" style="font-size:11px">25 May 2025</span><span class="badge b-blue" style="font-size:11px">67 days</span></div>
+      </div>
+      <div class="exam-row">
+        <div class="exam-name">SSC CGL Tier-I 2025</div>
+        <div class="exam-meta"><span class="badge b-gray" style="font-size:11px">June 2025</span><span class="badge b-amber" style="font-size:11px">Announced</span></div>
+      </div>
+      <div class="exam-row">
+        <div class="exam-name">IBPS Clerk Prelims</div>
+        <div class="exam-meta"><span class="badge b-gray" style="font-size:11px">Aug 2025</span><span class="badge b-gray" style="font-size:11px">Tentative</span></div>
+      </div>
+      <div class="exam-row">
+        <div class="exam-name">RRB NTPC CBT-2</div>
+        <div class="exam-meta"><span class="badge b-gray" style="font-size:11px">Sep 2025</span><span class="badge b-gray" style="font-size:11px">Tentative</span></div>
+      </div>
+      <div class="exam-row">
+        <div class="exam-name">NDA &amp; NA Exam II 2025</div>
+        <div class="exam-meta"><span class="badge b-gray" style="font-size:11px">14 Sep 2025</span><span class="badge b-green" style="font-size:11px">Apply Now</span></div>
+      </div>
+    </div>
+
+    <!-- Last Date Approaching -->
+    <div class="panel">
+      <div class="side-head">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11L5 8l2.5 2.5L11 5" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Last Date Approaching
+      </div>
+      <div class="deadline-item">
+        <div class="dl-name">CISF Constable Fire 2025</div>
+        <div class="dl-meta"><span class="badge b-red">2 days left — 21 Mar</span></div>
+      </div>
+      <div class="deadline-item">
+        <div class="dl-name">ONGC Graduate Trainee</div>
+        <div class="dl-meta"><span class="badge b-amber">5 days left — 24 Mar</span></div>
+      </div>
+      <div class="deadline-item">
+        <div class="dl-name">EPFO Social Security Asst</div>
+        <div class="dl-meta"><span class="badge b-amber">8 days left — 27 Mar</span></div>
+      </div>
+      <div class="deadline-item">
+        <div class="dl-name">Coast Guard Navik GD</div>
+        <div class="dl-meta"><span class="badge b-gray">12 days left — 31 Mar</span></div>
+      </div>
+      <div class="deadline-item">
+        <div class="dl-name">UPSC NDA II 2025</div>
+        <div class="dl-meta"><span class="badge b-gray">22 days left — 10 Apr</span></div>
+      </div>
+    </div>
+
+    <!-- Jobs by Department -->
+    <div class="panel">
+      <div class="side-head">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="#475569" stroke-width="1.2"/><path d="M4.5 7h5M4.5 4.5h5M4.5 9.5h3" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Jobs by Department
+      </div>
+      <div class="side-item">Railway Board <span class="side-count">243</span></div>
+      <div class="side-item">Banking &amp; Finance <span class="side-count">187</span></div>
+      <div class="side-item">Defence &amp; Paramilitary <span class="side-count">156</span></div>
+      <div class="side-item">Teaching / NVS / KVS <span class="side-count">134</span></div>
+      <div class="side-item">Police / CRPF / BSF <span class="side-count">98</span></div>
+      <div class="side-item">PSU / Oil / NTPC <span class="side-count">76</span></div>
+      <div class="side-item">Medical / AIIMS / ESIC <span class="side-count">64</span></div>
+      <div class="side-item">State PSC Jobs <span class="side-count">211</span></div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="panel">
+      <div class="side-head">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.5 5h3.5l-2.8 2.1 1 3.4L7 8.5l-3.2 2 1-3.4L2 5h3.5z" stroke="#475569" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        Quick Links
+      </div>
+      <div class="quicklinks">
+        <div class="ql-item" onclick="alert('Age Calculator')">
+          <div class="ql-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="9" rx="1.5" stroke="#1e40af" stroke-width="1.2"/><path d="M5 3V2M9 3V2M2 6h10" stroke="#1e40af" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Age Calculator
+        </div>
+        <div class="ql-item" onclick="alert('Salary Chart')">
+          <div class="ql-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11L5 8l2 2 2-3 3 4" stroke="#1e40af" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Salary Chart
+        </div>
+        <div class="ql-item" onclick="alert('Cut-off Marks')">
+          <div class="ql-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2h8a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="#1e40af" stroke-width="1.2"/><path d="M5 7h4M7 5v4" stroke="#1e40af" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Cut-off Marks
+        </div>
+        <div class="ql-item" onclick="alert('Exam Calendar')">
+          <div class="ql-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#1e40af" stroke-width="1.2"/><path d="M7 4.5v3l1.5 1.5" stroke="#1e40af" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Exam Calendar
+        </div>
+        <div class="ql-item" onclick="alert('Previous Papers')">
+          <div class="ql-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2h5l3 3v7a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="#1e40af" stroke-width="1.2"/><path d="M8 2v3h3" stroke="#1e40af" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+          Old Papers
+        </div>
+        <div class="ql-item" onclick="alert('Syllabus')">
+          <div class="ql-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="#1e40af" stroke-width="1.2"/><path d="M4.5 5h5M4.5 7h5M4.5 9h3" stroke="#1e40af" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          Syllabus
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sidebar -->
+
+</div><!-- /layout -->
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Government Jobs</h4>
+        <a href="#">UPSC Jobs</a>
+        <a href="#">SSC Jobs</a>
+        <a href="#">Railway Jobs</a>
+        <a href="#">Banking Jobs</a>
+        <a href="#">Defence Jobs</a>
+        <a href="#">Teaching Jobs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Results &amp; Admit Cards</h4>
+        <a href="#">UPSC Results</a>
+        <a href="#">SSC Results</a>
+        <a href="#">Railway Results</a>
+        <a href="#">Banking Results</a>
+        <a href="#">Admit Cards</a>
+        <a href="#">Answer Keys</a>
+      </div>
+      <div class="footer-col">
+        <h4>Exam Resources</h4>
+        <a href="#">Exam Calendar 2025</a>
+        <a href="#">Previous Papers</a>
+        <a href="#">Syllabus PDF</a>
+        <a href="#">Cut-off Marks</a>
+        <a href="#">Age Calculator</a>
+        <a href="#">Salary Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>About GovtJobsHub</h4>
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Advertise</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Disclaimer</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Disclaimer</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="footer-copy">© 2025 GovtJobsHub · All Rights Reserved · Made in India</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Live date in topbar
+  (function() {
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var d = new Date();
+    document.getElementById('topdate').textContent = days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  })();
+
+  // Nav tab switching
+  document.getElementById('mainnav').addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t.classList.contains('mnitem')) return;
+    document.querySelectorAll('.mnitem').forEach(function(x) { x.classList.remove('active'); });
+    t.classList.add('active');
+    var tab = t.getAttribute('data-tab');
+    if (tab === 'age') {
+      alert('Age Calculator: Enter your date of birth to calculate your exact age and check eligibility for various government exams.');
+    } else if (tab === 'salary') {
+      alert('Salary Calculator: Calculate your in-hand salary based on pay level under 7th Pay Commission.');
+    }
+  });
+
+  // Category pill filter
+  document.getElementById('catpills').addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t.classList.contains('catpill')) return;
+    document.querySelectorAll('.catpill').forEach(function(x) { x.classList.remove('on'); });
+    t.classList.add('on');
+  });
+
+  // Search
+  function doSearch() {
+    var q = document.getElementById('searchInput').value.trim();
+    if (q) alert('Searching for: "' + q + '"\n\nConnect this to your backend to show live results.');
+  }
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSearch();
+  });
+</script>
+</body>
+</html>
